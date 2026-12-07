@@ -1,0 +1,367 @@
+/* =========================================================
+   KangaCafe - Stylesheet
+   =========================================================
+   This one file styles EVERY page of the website.
+   Each HTML page links to it in the <head> with:
+
+     <link rel="stylesheet" href="style.css">
+
+   Change a style here and it changes on all pages.
+   Keep this file in the same folder as your HTML files.
+   ========================================================= */
+
+/* =====================================================
+   COLOURS - change them here and the whole site updates
+   ===================================================== */
+:root {
+  --main-colour: #6b4226; /* warm brown - header, footer */
+  --accent-colour: #e8b931; /* wattle yellow - navigation bar */
+  --background: #fbfaf6; /* page background */
+  --text-colour: #222222; /* normal text */
+  --light-text: #ffffff; /* text on dark backgrounds */
+}
+
+/* =====================================================
+   BASIC PAGE SETUP
+   ===================================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background-color: var(--background);
+  color: var(--text-colour);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.2;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* =====================================================
+   HEADER - logo and cafe name
+   ===================================================== */
+header {
+  background-color: var(--main-colour);
+  padding: 15px 20px;
+  text-align: center;
+}
+
+/* The logo is a link back to the Home page */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--light-text);
+  text-decoration: none;
+}
+
+.logo img {
+  height: 90px;
+  width: auto;
+}
+
+.logo span {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 2.2rem;
+  font-weight: bold;
+}
+
+/* =====================================================
+   NAVIGATION BAR
+   ===================================================== */
+nav {
+  background-color: var(--accent-colour);
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+nav a {
+  display: block;
+  padding: 14px 20px;
+  color: var(--text-colour);
+  text-decoration: none;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+}
+
+/* Highlight when the mouse is over a link */
+nav a:hover,
+nav a:focus {
+  background-color: var(--main-colour);
+  color: var(--light-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Highlight the page you are currently on */
+nav a.active {
+  background-color: var(--main-colour);
+  color: var(--light-text);
+}
+
+/* =====================================================
+   MAIN CONTENT AREA
+   ===================================================== */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 60vh;
+}
+
+section {
+  margin-bottom: 40px;
+}
+
+/* =====================================================
+   ADD YOUR OWN STYLES BELOW
+   e.g. for tables, menu items, staff profiles and forms
+   ===================================================== */
+
+.button-link,
+.contact-form button {
+  display: inline-block;
+  border: 0;
+  border-radius: 4px;
+  background-color: var(--main-colour);
+  color: var(--light-text);
+  padding: 11px 18px;
+  font:
+    bold 1rem Arial,
+    Helvetica,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button-link:hover,
+.button-link:focus,
+.contact-form button:hover,
+.contact-form button:focus {
+  background-color: #4f321e;
+}
+
+.home-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(460px, 72vh, 760px);
+  overflow: hidden;
+  background: #35251b;
+  color: var(--light-text);
+}
+
+.home-hero img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-hero::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(24 17 12 / 84%), rgb(24 17 12 / 24%));
+  content: "";
+}
+
+.home-hero > div {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin-left: max(24px, calc((100vw - 1000px) / 2));
+  padding: clamp(32px, 6vw, 80px) 24px;
+  border-radius: 8px;
+  background-color: rgb(251 250 246 / 40%);
+  color: #2b1b10;
+}
+
+.home-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  color: #2b1b10;
+}
+
+.home-hero .button-link {
+  background-color: var(--accent-colour);
+  color: var(--text-colour);
+}
+
+.home-hero .button-link:hover,
+.home-hero .button-link:focus {
+  background-color: #d3a51e;
+}
+
+.menu-grid,
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.menu-card,
+.team-card {
+  overflow: hidden;
+  border: 1px solid #e1ded4;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.menu-card {
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease;
+}
+
+.menu-card:hover {
+  transform: scale(1.05);
+  border-color: var(--accent-colour);
+}
+
+.menu-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.menu-card div {
+  padding: 0 16px 14px;
+}
+
+.menu-card h2 {
+  margin-bottom: 6px;
+  font-size: 1.25rem;
+}
+
+.menu-card p {
+  margin: 6px 0;
+}
+
+.menu-card .price {
+  color: var(--main-colour);
+  font-weight: bold;
+}
+
+.menu-note,
+.form-note {
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  max-width: 600px;
+  border-collapse: collapse;
+  background-color: #fff;
+  text-align: left;
+}
+
+caption {
+  padding: 8px 0;
+  font-weight: bold;
+  text-align: left;
+}
+
+th,
+td {
+  border: 1px solid #d5d2c8;
+  padding: 10px 12px;
+}
+
+thead {
+  background-color: var(--main-colour);
+  color: var(--light-text);
+}
+
+tbody th {
+  font-weight: bold;
+}
+
+.team-card {
+  padding: 20px;
+  text-align: center;
+}
+
+.team-card img {
+  width: 130px;
+  height: 130px;
+}
+
+.team-card h3 {
+  margin: 12px 0 4px;
+}
+
+.team-card p {
+  margin: 0;
+}
+
+.contact-form {
+  display: grid;
+  gap: 10px;
+  max-width: 600px;
+  margin-top: 24px;
+}
+
+.contact-form label {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid #888;
+  border-radius: 4px;
+  padding: 10px;
+  color: var(--text-colour);
+  font: inherit;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid var(--main-colour);
+  outline-offset: 2px;
+}
+
+.contact-form button {
+  justify-self: start;
+  margin-top: 6px;
+}
+
+.contact-form .form-note {
+  margin-top: 0;
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+footer {
+  background-color: var(--main-colour);
+  color: var(--light-text);
+  text-align: center;
+  padding: 20px;
+}
